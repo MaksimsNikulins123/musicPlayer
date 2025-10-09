@@ -9,9 +9,9 @@ const tracks = [{
 ]
 
 const rootEl = document.getElementById('root')
-const headerEl = document.createElement('h1')
-headerEl.append('Music soundtrack')
-rootEl.append(headerEl)
+const trackHeaderEl = document.createElement('h1')
+trackHeaderEl.append('Music soundtrack')
+rootEl.append(trackHeaderEl)
 const tracksEl = document.createElement('ul')
 tracks.forEach((track) => {
     const trackEl = document.createElement('li')
@@ -28,3 +28,31 @@ tracks.forEach((track) => {
     tracksEl.append(trackEl)
 })
 rootEl.append(tracksEl)
+
+const tasks = [
+  { title: "Купить продукты на неделю", isDone: false },
+  { title: "Полить цветы", isDone: true },
+  { title: "Сходить на тренировку", isDone: false },
+]
+
+
+// const rootEl = document.getElementById('root')
+const taskHeaderEl = document.createElement('h1')
+taskHeaderEl.append('Tasks list')
+rootEl.append(taskHeaderEl)
+const tasksEl = document.createElement('ul')
+tasks.forEach((task) => {
+    const taskEl = document.createElement('li')
+    const taskTitleEl = document.createElement('div')
+    taskTitleEl.append(task.title)
+    taskEl.append(taskTitleEl)
+
+    const taskStatusEL = document.createElement('input')
+    taskStatusEL.type = 'checkbox'
+    taskStatusEL.checked = task.isDone
+    taskEl.append(taskStatusEL)
+
+
+    tasksEl.append(taskEl)
+})
+rootEl.append(tasksEl)
